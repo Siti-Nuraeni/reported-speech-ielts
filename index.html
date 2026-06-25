@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IELTS Reported Speech Drill — Unit 15</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  :root{
+    --navy:#1F3864; --gold:#C9A84C; --light-blue:#D6E4F0; --light-gold:#FDF3DC;
+    --white:#ffffff; --off-white:#F7F9FC; --dark:#1a1a2e; --mid:#555566;
+    --success:#2e7d32; --error:#c62828; --warn:#f57f17;
+    --radius:12px; --shadow:0 4px 24px rgba(31,56,100,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--dark);min-height:100vh;}
+
+  /* ── HEADER ── */
+  header{background:var(--navy);padding:28px 24px 24px;text-align:center;position:relative;}
+  header h1{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,4vw,2.2rem);color:var(--gold);letter-spacing:.01em;}
+  header p{color:#a8c4e0;font-size:.9rem;margin-top:6px;}
+  .badge-row{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .badge{background:rgba(201,168,76,.15);border:1px solid var(--gold);color:var(--gold);
+    padding:4px 14px;border-radius:20px;font-size:.78rem;font-weight:600;}
+
+  /* ── TABS ── */
+  .tabs{display:flex;background:var(--navy);border-top:1px solid rgba(255,255,255,.1);overflow-x:auto;}
+  .tab{flex:1;min-width:120px;padding:14px 8px;text-align:center;cursor:pointer;font-size:.82rem;
+    font-weight:600;color:#8aa8c8;transition:all .2s;border-bottom:3px solid transparent;white-space:nowrap;}
+  .tab.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(201,168,76,.08);}
+  .tab:hover:not(.active){color:#c8ddf0;}
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap{background:#e8eef5;height:6px;}
+  .progress-bar{height:6px;background:linear-gradient(90deg,var(--navy),var(--gold));
+    transition:width .4s ease;width:0%;}
+  .score-strip{display:flex;justify-content:space-between;align-items:center;
+    padding:10px 20px;background:var(--white);border-bottom:1px solid #e0e8f0;font-size:.82rem;color:var(--mid);}
+  .score-strip strong{color:var(--navy);font-size:1rem;}
+
+  /* ── SECTION WRAPPER ── */
+  .section{display:none;max-width:860px;margin:0 auto;padding:24px 16px 60px;}
+  .section.active{display:block;}
+  .section-header{text-align:center;margin-bottom:28px;}
+  .section-header h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:1.5rem;}
+  .section-header p{color:var(--mid);font-size:.88rem;margin-top:6px;}
+
+  /* ── QUESTION CARD ── */
+  .q-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+    margin-bottom:20px;overflow:hidden;border-left:5px solid transparent;transition:border-color .3s;}
+  .q-card.correct-card{border-left-color:var(--success);}
+  .q-card.wrong-card{border-left-color:var(--error);}
+  .q-header{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 12px;}
+  .q-num{min-width:34px;height:34px;border-radius:50%;background:var(--navy);
+    color:var(--gold);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;}
+  .q-text{font-size:.95rem;line-height:1.55;color:var(--dark);font-weight:500;flex:1;}
+  .q-text em{font-style:italic;color:var(--navy);}
+
+  /* ── HINT ── */
+  .hint-btn{background:none;border:1px solid var(--gold);color:var(--gold);
+    border-radius:20px;padding:3px 12px;font-size:.75rem;cursor:pointer;margin:0 20px 12px;
+    display:inline-flex;align-items:center;gap:5px;transition:all .2s;}
+  .hint-btn:hover{background:var(--light-gold);}
+  .hint-box{display:none;margin:0 20px 12px;background:var(--light-gold);
+    border-left:3px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:.82rem;color:#5a4a00;}
+
+  /* ── MCQ OPTIONS ── */
+  .options{padding:0 20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  @media(max-width:520px){.options{grid-template-columns:1fr;}}
+  .opt{border:2px solid #dde5f0;border-radius:8px;padding:10px 14px;cursor:pointer;
+    font-size:.88rem;background:var(--off-white);transition:all .2s;text-align:left;
+    display:flex;align-items:center;gap:10px;}
+  .opt:hover:not([disabled]){border-color:var(--navy);background:var(--light-blue);}
+  .opt.selected{border-color:var(--navy);background:var(--light-blue);}
+  .opt.correct{border-color:var(--success);background:#e8f5e9;color:var(--success);}
+  .opt.wrong{border-color:var(--error);background:#ffebee;color:var(--error);}
+  .opt .opt-letter{min-width:22px;height:22px;border-radius:50%;border:2px solid currentColor;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;}
+
+  /* ── FEEDBACK ── */
+  .feedback{display:none;margin:0 20px 16px;padding:10px 14px;border-radius:8px;font-size:.83rem;line-height:1.5;}
+  .feedback.correct-fb{background:#e8f5e9;border-left:3px solid var(--success);color:#1b5e20;}
+  .feedback.wrong-fb{background:#ffebee;border-left:3px solid var(--error);color:#7f0000;}
+  .feedback .check-btn{margin-top:8px;}
+
+  /* ── DRAG THE WORD ── */
+  .dtw-sentence{padding:16px 20px 8px;font-size:.95rem;line-height:2;}
+  .blank{display:inline-block;min-width:110px;height:32px;border-bottom:2px dashed var(--gold);
+    vertical-align:middle;text-align:center;padding:0 6px;line-height:32px;border-radius:4px;
+    background:var(--light-gold);font-weight:600;color:var(--navy);font-size:.88rem;transition:all .2s;}
+  .blank.filled{background:var(--light-blue);border-bottom-color:var(--navy);}
+  .blank.correct-blank{background:#e8f5e9;border-bottom-color:var(--success);color:var(--success);}
+  .blank.wrong-blank{background:#ffebee;border-bottom-color:var(--error);color:var(--error);}
+  .blank.drag-over{background:#d0eaff;border-bottom-color:var(--navy);transform:scale(1.04);}
+  .word-bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 16px;}
+  .word-chip{background:var(--navy);color:var(--white);border-radius:20px;
+    padding:6px 16px;font-size:.85rem;cursor:grab;user-select:none;
+    transition:all .2s;border:2px solid transparent;}
+  .word-chip:hover{background:#2d4f8a;transform:translateY(-2px);}
+  .word-chip.used{background:#a0a0b0;cursor:default;opacity:.5;}
+  .word-chip.dragging{opacity:.4;}
+
+  /* ── DRAG & DROP REORDER ── */
+  .reorder-prompt{padding:16px 20px 8px;font-size:.88rem;color:var(--mid);font-style:italic;}
+  .reorder-zone{padding:8px 20px 16px;display:flex;flex-wrap:wrap;gap:8px;min-height:52px;
+    border:2px dashed #c8d8ec;margin:0 20px 12px;border-radius:8px;background:#f0f6ff;}
+  .reorder-zone.drag-over-zone{border-color:var(--gold);background:var(--light-gold);}
+  .sentence-parts{padding:0 20px 8px;display:flex;flex-wrap:wrap;gap:8px;}
+  .piece{background:var(--navy);color:var(--white);border-radius:8px;
+    padding:8px 14px;font-size:.88rem;cursor:grab;user-select:none;
+    transition:all .2s;border:2px solid transparent;}
+  .piece:hover{background:#2d4f8a;transform:translateY(-2px);}
+  .piece.dragging{opacity:.35;}
+  .piece.placed{background:var(--gold);color:var(--dark);cursor:grab;}
+  .placed-piece{background:var(--gold);color:var(--dark);border-radius:8px;
+    padding:8px 14px;font-size:.88rem;cursor:grab;user-select:none;transition:all .2s;border:2px solid transparent;}
+  .placed-piece:hover{background:#b8943c;transform:translateY(-2px);}
+
+  /* ── CHECK BUTTON ── */
+  .check-btn{display:inline-flex;align-items:center;gap:8px;margin:4px 20px 16px;
+    background:var(--navy);color:var(--white);border:none;border-radius:8px;
+    padding:10px 22px;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;}
+  .check-btn:hover{background:#2d4f8a;transform:translateY(-1px);}
+  .check-btn:disabled{background:#b0b8c8;cursor:not-allowed;transform:none;}
+
+  /* ── RESULTS ── */
+  #results-panel{display:none;max-width:700px;margin:40px auto;text-align:center;padding:0 16px 60px;}
+  .result-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:40px 32px;}
+  .score-big{font-size:4rem;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;}
+  .score-label{color:var(--mid);margin-top:4px;font-size:.9rem;}
+  .score-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0;}
+  .breakdown-item{background:var(--off-white);border-radius:8px;padding:16px 8px;}
+  .breakdown-num{font-size:1.8rem;font-weight:700;color:var(--navy);}
+  .breakdown-lbl{font-size:.75rem;color:var(--mid);margin-top:2px;}
+  .restart-btn{background:var(--gold);color:var(--dark);border:none;border-radius:8px;
+    padding:14px 32px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;margin-top:8px;}
+  .restart-btn:hover{background:#b8943c;transform:translateY(-2px);}
+
+  /* ── SUBMIT ALL ── */
+  .submit-wrap{max-width:860px;margin:0 auto;padding:0 16px 32px;text-align:center;}
+  .submit-all-btn{background:linear-gradient(135deg,var(--navy),#2d4f8a);color:var(--gold);
+    border:none;border-radius:10px;padding:16px 48px;font-size:1.05rem;font-weight:700;
+    cursor:pointer;box-shadow:var(--shadow);transition:all .2s;}
+  .submit-all-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(31,56,100,.22);}
+
+  .correct-icon{color:var(--success);font-size:1.1em;}
+  .wrong-icon{color:var(--error);font-size:1.1em;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Reported Speech — IELTS Drill</h1>
+  <p>Unit 15 · Culture and Modern Society · Grammar for IELTS</p>
+  <div class="badge-row">
+    <span class="badge">50 Multiple Choice</span>
+    <span class="badge">20 Drag the Word</span>
+    <span class="badge">10 Drag & Drop</span>
+    <span class="badge">80 Questions Total</span>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('mcq',this)">📝 Multiple Choice <span id="mcq-score-tab"></span></div>
+  <div class="tab" onclick="switchTab('dtw',this)">🔤 Drag the Word <span id="dtw-score-tab"></span></div>
+  <div class="tab" onclick="switchTab('dnd',this)">🔀 Drag & Drop <span id="dnd-score-tab"></span></div>
+</div>
+
+<div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+<div class="score-strip">
+  <span>Score: <strong id="live-score">0</strong> / <strong id="live-total">0</strong></span>
+  <span id="live-pct">0% correct</span>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ MCQ -->
+<div class="section active" id="section-mcq">
+  <div class="section-header">
+    <h2>Multiple Choice Questions</h2>
+    <p>Choose the best answer. Use the 💡 hint if you need a nudge!</p>
+  </div>
+  <div id="mcq-container"></div>
+  <div class="submit-wrap"><button class="submit-all-btn" onclick="submitAll('mcq')">Submit All MCQ Answers ✓</button></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ DTW -->
+<div class="section" id="section-dtw">
+  <div class="section-header">
+    <h2>Drag the Word</h2>
+    <p>Drag the correct word from the bank into the blank.</p>
+  </div>
+  <div id="dtw-container"></div>
+  <div class="submit-wrap"><button class="submit-all-btn" onclick="submitAll('dtw')">Submit All Drag-the-Word Answers ✓</button></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ DND -->
+<div class="section" id="section-dnd">
+  <div class="section-header">
+    <h2>Drag & Drop — Build the Sentence</h2>
+    <p>Arrange the word chunks into a correct reported speech sentence.</p>
+  </div>
+  <div id="dnd-container"></div>
+  <div class="submit-wrap"><button class="submit-all-btn" onclick="submitAll('dnd')">Submit All Drag & Drop Answers ✓</button></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ RESULTS -->
+<div id="results-panel">
+  <div class="result-card">
+    <div class="score-big" id="res-score">—</div>
+    <div class="score-label">out of <span id="res-total">—</span> questions answered</div>
+    <div class="score-breakdown">
+      <div class="breakdown-item"><div class="breakdown-num" id="res-mcq">—</div><div class="breakdown-lbl">MCQ Score</div></div>
+      <div class="breakdown-item"><div class="breakdown-num" id="res-dtw">—</div><div class="breakdown-lbl">Drag the Word</div></div>
+      <div class="breakdown-item"><div class="breakdown-num" id="res-dnd">—</div><div class="breakdown-lbl">Drag & Drop</div></div>
+    </div>
+    <p style="color:var(--mid);font-size:.9rem;margin-bottom:20px;" id="res-message"></p>
+    <button class="restart-btn" onclick="restart()">🔄 Try Again</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════
+
+const mcqData = [
+  // ── TENSE BACKSHIFT ──────────────────────────────────────
+  {q:`She said, <em>"I like opera."</em><br>She said that she ________ opera.`, opts:["likes","liked","has liked","will like"], ans:1, hint:"Present simple shifts to past simple in reported speech.", just:"'I like' (present simple) becomes 'she liked' (past simple) in reported speech."},
+  {q:`He said, <em>"We went to the gallery."</em><br>He said that they ________ to the gallery.`, opts:["went","go","had gone","have gone"], ans:2, hint:"Past simple shifts to past perfect in reported speech.", just:"'We went' (past simple) → 'they had gone' (past perfect) — the tense shifts one step back."},
+  {q:`She said, <em>"I had read the novel."</em><br>She said that she ________ the novel.`, opts:["has read","had read","was reading","will have read"], ans:1, hint:"Past perfect stays as past perfect — it cannot shift further back.", just:"Past perfect does not change in reported speech. 'I had read' → 'she had read'."},
+  {q:`He said, <em>"I will start photography classes soon."</em><br>He said that he ________ start photography classes.`, opts:["will","would","could","shall"], ans:1, hint:"'Will' becomes 'would' in reported speech.", just:"The modal 'will' shifts to 'would' when reporting speech in the past."},
+  {q:`She said, <em>"I can speak three languages."</em><br>She said that she ________ speak three languages.`, opts:["can","could","may","should"], ans:1, hint:"'Can' becomes 'could' in reported speech.", just:"Present modal 'can' → past modal 'could' in reported speech."},
+  {q:`He said, <em>"I may be late."</em><br>He said that he ________ be late.`, opts:["may","might","must","should"], ans:1, hint:"'May' becomes 'might' when reported in the past.", just:"'May' (present modal) → 'might' (past modal) in reported speech."},
+  {q:`She said, <em>"I must finish this essay."</em><br>She said that she ________ finish the essay.`, opts:["must","had to","should","might"], ans:1, hint:"'Must' (obligation) becomes 'had to' in reported speech.", just:"'Must' (present obligation) → 'had to' when reporting in a past context."},
+  {q:`He said, <em>"I am painting a new canvas."</em><br>He said that he ________ a new canvas.`, opts:["is painting","was painting","painted","had been painting"], ans:1, hint:"Present continuous shifts to past continuous.", just:"Present continuous 'am painting' → past continuous 'was painting' in reported speech."},
+  {q:`She said, <em>"I have visited the Louvre."</em><br>She said that she ________ the Louvre.`, opts:["has visited","had visited","visited","was visiting"], ans:1, hint:"Present perfect shifts to past perfect.", just:"Present perfect 'have visited' → past perfect 'had visited' in reported speech."},
+  {q:`He said, <em>"I have been studying art for years."</em><br>He said that he ________ art for years.`, opts:["has been studying","had been studying","was studying","studied"], ans:1, hint:"Present perfect continuous shifts to past perfect continuous.", just:"'Have been studying' → 'had been studying' — both aspect and tense shift back."},
+
+  // ── SAY vs TELL ──────────────────────────────────────────
+  {q:`Choose the correct sentence:`, opts:["She said me that she loved poetry.","She told me that she loved poetry.","She told that she loved poetry.","She said to me that she loved poetry, she told."], ans:1, hint:"'Tell' always takes an indirect object (a person) directly after it.", just:"'Tell' + person + that-clause: 'She told me that…'. 'Say' never takes a direct object without 'to'."},
+  {q:`He ________ that the exhibition was outstanding.`, opts:["told","said","told to","said me"], ans:1, hint:"'Say' uses a that-clause with no indirect object.", just:"'He said that…' is correct. 'Told' needs an object (told me/him/her) before the clause."},
+  {q:`The manager ________ the staff that the gallery would close early.`, opts:["said","told","spoke","mentioned to"], ans:1, hint:"'Tell' is followed directly by a person.", just:"'Tell + person + that-clause': 'told the staff that'. 'Said' cannot take 'the staff' as a direct object."},
+  {q:`She ________ us to be quiet in the museum.`, opts:["said","told","spoke","talked"], ans:1, hint:"Which verb can be followed by an object + infinitive?", just:"'Tell + object + infinitive' ('told us to be quiet') is the correct structure for reported commands."},
+  {q:`He ________ that there would be a new art exhibition.`, opts:["told","said","said to","told to"], ans:1, hint:"No person between the verb and 'that'? Use 'said'.", just:"'He said that…' — no indirect object follows, so 'said' is correct."},
+
+  // ── REPORTING QUESTIONS ──────────────────────────────────
+  {q:`Direct: <em>"Where is the gallery?"</em><br>Reported: She asked ________.`, opts:["where was the gallery","where the gallery was","where is the gallery","where did the gallery be"], ans:1, hint:"In reported questions, word order becomes statement order (no inversion).", just:"Reported wh-questions use statement word order: 'asked where the gallery was' — no auxiliary, no inversion."},
+  {q:`Direct: <em>"Do you enjoy art?"</em><br>Reported: He asked me ________ I enjoyed art.`, opts:["that","if","whether or not I must","did"], ans:1, hint:"Yes/no questions use 'if' or 'whether' in reported speech.", just:"Yes/no reported questions are introduced by 'if' or 'whether', not 'that' or an auxiliary."},
+  {q:`Direct: <em>"When did the poet publish her novel?"</em><br>Reported: The journalist asked ________ the poet had published her novel.`, opts:["that when","when","whether","did"], ans:1, hint:"Use the wh-word directly after the reporting verb — no auxiliary.", just:"Wh-reported questions: reporting verb + wh-word + statement order. No auxiliary 'did'."},
+  {q:`She enquired ________ I thought children should study more poetry.`, opts:["that","whether","what","did"], ans:1, hint:"A yes/no question reported → 'whether' or 'if'.", just:"'Whether' introduces a reported yes/no question. 'What' introduces a wh-question. 'Did' is incorrect (no auxiliary in reported questions)."},
+  {q:`Direct: <em>"Who painted the Mona Lisa?"</em><br>Reported: The student asked ________ had painted the Mona Lisa.`, opts:["that who","if who","who","whether"], ans:2, hint:"'Who' is the wh-word — use it directly after the reporting verb.", just:"Reported wh-question: 'asked who had painted' — 'who' replaces the auxiliary, statement order follows."},
+
+  // ── PRONOUN & TIME WORD CHANGES ─────────────────────────
+  {q:`Direct: <em>"I will give you my painting tomorrow."</em><br>She said she would give ________ her painting ________.`, opts:["you / tomorrow","me / the following day","her / yesterday","him / then"], ans:1, hint:"Pronouns and time words both change in reported speech.", just:"'You' → 'me' (shift of perspective); 'tomorrow' → 'the following day'. Both must change."},
+  {q:`He said, <em>"I went there yesterday."</em><br>He said he had gone there ________.`, opts:["yesterday","the previous day","today","the day after"], ans:1, hint:"'Yesterday' shifts to…?", just:"'Yesterday' → 'the previous day' (or 'the day before') in reported speech."},
+  {q:`She said, <em>"I will come here tomorrow."</em><br>She said she would go ________ ________.`, opts:["here / tomorrow","there / the following day","here / the following day","there / yesterday"], ans:1, hint:"'Here' and 'tomorrow' both change — think from the reporter's perspective.", just:"'Here' → 'there'; 'tomorrow' → 'the following day'. Both place and time references shift."},
+  {q:`He said, <em>"These paintings are magnificent."</em><br>He said ________ paintings were magnificent.`, opts:["these","those","this","that"], ans:1, hint:"Demonstratives shift outwards in reported speech.", just:"'These' (near the speaker) → 'those' (distant) in reported speech."},
+  {q:`She said, <em>"I bought this sculpture today."</em><br>She said she had bought ________ sculpture ________.`, opts:["this / today","that / that day","this / that day","that / today"], ans:1, hint:"'This' → ? and 'today' → ?", just:"'This' → 'that'; 'today' → 'that day'. Both demonstrative and time word shift."},
+  {q:`He said, <em>"Now I understand modern art."</em><br>He said that ________ he understood modern art.`, opts:["now","then","there","today"], ans:1, hint:"'Now' (speaking moment) shifts to…?", just:"'Now' → 'then' in reported speech, indicating the time of the original statement."},
+
+  // ── SPECIFIC REPORTING VERBS ─────────────────────────────
+  {q:`<em>"Don't touch the exhibits!"</em> (guard to visitors)<br>The guard ________ us not to touch the exhibits.`, opts:["said","warned","told","advised"], ans:1, hint:"Which verb signals a caution or danger?", just:"'Warn + object + not + infinitive' is used for cautions about danger or negative outcomes."},
+  {q:`<em>"I think you should visit the National Gallery."</em><br>She ________ visiting the National Gallery.`, opts:["argued","warned","recommended","denied"], ans:2, hint:"Which verb fits a positive suggestion?", just:"'Recommend + gerund (visiting)' is the correct structure for positive suggestions."},
+  {q:`<em>"I didn't steal the painting."</em><br>He ________ stealing the painting.`, opts:["warned","recommended","denied","argued"], ans:2, hint:"Which verb expresses saying something did NOT happen?", just:"'Deny + gerund' ('denied stealing') expresses that someone says they did not do something."},
+  {q:`<em>"Schools should definitely teach more art history."</em><br>The professor ________ that schools should teach more art history.`, opts:["denied","warned","argued","suggested"], ans:2, hint:"Which verb shows a strong position or debate point?", just:"'Argue + that-clause' is used for a strong position. 'Suggest' is weaker and softer."},
+  {q:`<em>"I will definitely finish the mural by Friday."</em><br>The artist ________ to finish the mural by Friday.`, opts:["claimed","warned","denied","promised"], ans:3, hint:"Which verb involves a commitment about the future?", just:"'Promise + to-infinitive' expresses a firm commitment. Correct: 'promised to finish'."},
+  {q:`<em>"The attendance figures are misleading."</em><br>Dr Arundell ________ that the figures were misleading.`, opts:["denied","warned","claimed","promised"], ans:2, hint:"Which verb means 'to state something as true without full proof'?", just:"'Claim + that-clause' means to assert something as true, often implying it may be disputed."},
+  {q:`<em>"I didn't say the exhibition was a failure."</em><br>The critic ________ saying the exhibition was a failure.`, opts:["promised","argued","denied","claimed"], ans:2, hint:"'Deny' is used when someone says they did NOT say/do something.", just:"'Deny + gerund' ('denied saying') — the subject says the action did not happen."},
+  {q:`<em>"You really must read this novel about Picasso."</em><br>The teacher ________ reading the novel about Picasso.`, opts:["warned","denied","suggested","claimed"], ans:2, hint:"'Suggest' or 'recommend' fit gentle advice. 'Suggest' is followed by a gerund.", just:"'Suggest + gerund' ('suggested reading') is used for offering a gentle idea or recommendation."},
+  {q:`<em>"I'll bring the exhibition catalogue tomorrow."</em><br>He ________ to bring the catalogue the following day.`, opts:["denied","claimed","suggested","promised"], ans:3, hint:"A commitment to a future action uses which verb?", just:"'Promise + to-infinitive' shows a firm commitment. The tense shift (tomorrow → the following day) also applies."},
+  {q:`<em>"Watch out — the sculpture is fragile!"</em><br>She ________ me that the sculpture was fragile.`, opts:["promised","warned","suggested","denied"], ans:1, hint:"A caution about potential danger uses which verb?", just:"'Warn + indirect object + that-clause' ('warned me that') is correct for alerting someone to a risk."},
+
+  // ── MIXED STRUCTURES ─────────────────────────────────────
+  {q:`Direct: <em>"I am an artist."</em><br>Which reported speech form is correct?`, opts:["She said that she is an artist.","She said that she was an artist.","She told that she was an artist.","She said me that she was an artist."], ans:1, hint:"Check both the tense shift and the verb structure.", just:"Present simple → past simple; 'said' never takes a direct object. 'She said that she was an artist' is correct."},
+  {q:`Direct: <em>"We will perform at the festival next week."</em><br>They announced that they ________ perform at the festival the ________ week.`, opts:["will / next","would / following","would / last","will / previous"], ans:1, hint:"'Will' → ? and 'next' → ?", just:"'Will' → 'would'; 'next week' → 'the following week' in reported speech."},
+  {q:`Which sentence uses reported speech CORRECTLY?`, opts:["He said me he had enjoyed the play.","He told that the play was excellent.","She said that the concert had been amazing.","She told she had been to the gallery."], ans:2, hint:"Check: does 'say' have an object? Does 'tell' have an object?", just:"'She said that the concert had been amazing' — correct tense shift and 'said' with no direct object."},
+  {q:`Direct: <em>"Don't be late for the lecture."</em><br>She told us ________ late for the lecture.`, opts:["not to be","to not be","that not be","don't be"], ans:0, hint:"Negative reported commands use 'not to + infinitive'.", just:"Reported commands: 'tell + object + not + to + infinitive'. 'Not to be' is the correct negative infinitive form."},
+  {q:`Direct: <em>"Has the museum received new funding?"</em><br>She asked whether the museum ________ new funding.`, opts:["has received","received","had received","would receive"], ans:2, hint:"Present perfect in a question shifts to past perfect in reported speech.", just:"Present perfect 'has received' → past perfect 'had received'. Reported yes/no question uses 'whether'."},
+  {q:`The politician stated that there ________ a rapid rise in cultural participation over the ________ decade.`, opts:["has been / last","had been / previous","was / next","is / previous"], ans:1, hint:"What is the correct tense shift from 'has been'? And 'the last decade' → ?", just:"'Has been' (present perfect) → 'had been' (past perfect). 'The last decade' → 'the previous decade'."},
+  {q:`Which is a correct reported question?`, opts:["She asked me that what I thought.","She asked what did I think.","She asked what I thought.","She asked me what I was thinking?"], ans:2, hint:"No auxiliary, no inversion, no question mark in reported questions.", just:"Correct reported wh-question: 'She asked what I thought' — statement word order, no auxiliary 'did', no question mark."},
+  {q:`He enquired ________ the poet had published any new collections recently.`, opts:["that","did","if","what"], ans:2, hint:"No wh-word here — it's a yes/no question reported with 'if' or 'whether'.", just:"'If' or 'whether' introduces a reported yes/no question when there is no wh-word in the original."},
+  {q:`<em>"The gallery will open its new wing next month."</em><br>The director announced ________ the gallery ________ its new wing ________.`, opts:["that / will open / next month","that / would open / the following month","if / would open / the previous month","that / opened / tomorrow"], ans:1, hint:"Three changes: reporting verb structure + 'will' + 'next month'.", just:"'Announced that' + 'would open' ('will'→'would') + 'the following month' ('next month'→'the following month')."},
+  {q:`Dr Arundell argued that foreign researchers ________ sometimes miss important details.`, opts:["will","can","might","must"], ans:2, hint:"'May' in the original becomes what in reported speech?", just:"In the original: 'may sometimes miss'. 'May' → 'might' in reported speech. 'Might' is the past form of 'may'."},
+  {q:`She ________ that the decline in poetry was not due to a lack of investment.`, opts:["denied","warned","promised","claimed"], ans:3, hint:"She is asserting something as true — which verb fits?", just:"'Claimed + that-clause' — used when stating something as true, often implying others may dispute it."},
+  {q:`Direct: <em>"I'm going to the museum now."</em><br>He said he ________ to the museum ________.`, opts:["is going / now","was going / then","goes / that time","went / yesterday"], ans:1, hint:"'Now' → ? and present continuous → ?", just:"Present continuous → past continuous ('was going'); 'now' → 'then'. Both time and tense shift."},
+  {q:`Which time-word change is INCORRECT in reported speech?`, opts:["today → that day","yesterday → the previous day","now → then","tomorrow → the next day ago"], ans:3, hint:"'Ago' is never added to time words in reported speech.", just:"'Tomorrow → the following day / the next day' — adding 'ago' is wrong. 'Ago' refers to the past, not the future."},
+  {q:`The critic announced that the museum ________ any internationally recognised exhibitions for several years.`, opts:["hasn't had","hadn't had","doesn't have","wouldn't have"], ans:1, hint:"'Hasn't had' (present perfect negative) → ? in reported speech.", just:"'Hasn't had' (present perfect) → 'hadn't had' (past perfect) in reported speech."},
+  {q:`She asked the director what ________ to do to increase ticket sales.`, opts:["does he intend","did he intend","he intends","he intended"], ans:3, hint:"Reported question: statement word order, with tense shift.", just:"Reported wh-question: 'what he intended to do' — no inversion, no auxiliary 'did', past tense 'intended'."},
+];
+
+const dtwData = [
+  {sentence:"She said that she _1_ to the opera the previous day and _2_ it.", blanks:["had gone","had enjoyed"], bank:["had gone","had enjoyed","has gone","was enjoyed","goes","enjoyed"], hint:"Both verbs need past perfect (past simple → past perfect).", just:"'Went' → 'had gone'; 'enjoyed' → 'had enjoyed' — both shift from past simple to past perfect."},
+  {sentence:"He told _1_ that he _2_ interested in philosophy.", blanks:["me","was"], bank:["me","was","I","is","her","has been","to me"], hint:"'Tell' takes an indirect object. Which pronoun fits?", just:"'Tell + object': 'told me'. 'Is' (present) → 'was' (past simple) — tense backshift."},
+  {sentence:"The manager warned _1_ not _2_ touch the fragile sculptures.", blanks:["us","to"], bank:["us","to","we","for","at","our"], hint:"Warn + object + not + to + infinitive.", just:"'Warn + object (us) + not + to + infinitive (touch)' — correct reported command structure."},
+  {sentence:"Dr Arundell argued _1_ schools _2_ teach more sociology.", blanks:["that","should"], bank:["that","should","whether","would","if","must"], hint:"'Argue + that-clause'. The modal 'should' stays the same here.", just:"'Argue + that + clause': 'argued that schools should'. 'Should' does not shift in reported speech."},
+  {sentence:"She asked _1_ I _2_ going to the gallery.", blanks:["when","was"], bank:["when","was","where","is","that","were"], hint:"Reported wh-question: wh-word + statement order, tense shift.", just:"'Asked when I was going' — 'when' introduces the reported question; 'am' → 'was' (tense shift)."},
+  {sentence:"He enquired _1_ she _2_ attended any poetry readings recently.", blanks:["whether","had"], bank:["whether","had","that","was","if she","has"], hint:"Yes/no reported question uses 'whether'. Present perfect → past perfect.", just:"'Enquired whether' (yes/no reported question) + 'had attended' (present perfect → past perfect)."},
+  {sentence:"She said she _1_ give _2_ her latest painting the _3_ day.", blanks:["would","me","following"], bank:["would","me","following","will","you","previous","next"], hint:"'Will' → 'would'; pronoun change; 'tomorrow' → 'the following day'.", just:"'Will' → 'would'; 'you' → 'me' (pronoun shift); 'tomorrow' → 'the following day' (time word shift)."},
+  {sentence:"The artist denied _1_ the decline in art was _2_ to a lack of private investment.", blanks:["that","due"], bank:["that","due","which","because","saying","if"], hint:"'Deny + that-clause' is a correct structure.", just:"'Denied that' introduces the reported content. 'Due to' is the correct collocation retained from the original."},
+  {sentence:"The teacher recommended _1_ An Introduction to Sociology _2_ begin with.", blanks:["reading","to"], bank:["reading","to","read","for","that","so"], hint:"Recommend + gerund (reading); 'to begin with' is fixed.", just:"'Recommend + gerund': 'recommended reading'. 'To begin with' is an adverbial phrase retained as-is."},
+  {sentence:"Sam Henderson stated _1_ the decline _2_ not in the number of people _3_ in the number of times they attended.", blanks:["that","was","but"], bank:["that","was","but","which","is","and","so"], hint:"'State + that-clause'. The contrast word 'but' is needed.", just:"'Stated that' introduces the clause; 'is' → 'was' (tense shift); 'but' provides the contrast ('not…but…')."},
+  {sentence:"Professor Jackson said _1_ the speed with which poetry _2_ declined _3_ surprising.", blanks:["that","had","was"], bank:["that","had","was","which","has","is","were"], hint:"'Said + that'; present perfect → past perfect; 'is' → 'was'.", just:"'Said that' + 'had declined' (present perfect → past perfect) + 'was' ('is' → 'was', tense shift)."},
+  {sentence:"He promised _1_ submit the grant application by _2_ following week.", blanks:["to","the"], bank:["to","the","that","a","for","on"], hint:"'Promise + to-infinitive'. Time word 'next' → 'the following'.", just:"'Promised to submit' (promise + infinitive); 'next week' → 'the following week' in reported speech."},
+  {sentence:"She _1_ me _2_ the government had to invest more money in the arts.", blanks:["told","that"], bank:["told","that","said","which","spoke","if"], hint:"'Tell' must be followed directly by a person, then 'that'.", just:"'Told me that' — 'tell + object (me) + that-clause'. Note: 'said' cannot take 'me' directly."},
+  {sentence:"The reporter asked _1_ the theatre director _2_ to do to increase ticket sales.", blanks:["what","intended"], bank:["what","intended","that","intends","if","did"], hint:"Reported wh-question: what + subject + verb (statement order, tense shift).", just:"'Asked what the director intended' — wh-word 'what', no auxiliary, past tense 'intended' (present → past)."},
+  {sentence:"Irene Havers _1_ that _2_ museums have the finance and expertise to preserve ancient objects.", blanks:["argued","these"], bank:["argued","these","denied","that","those","this","claimed"], hint:"'Argue + that-clause'. 'These' from the original stays as 'these' here (she's quoting her own view).", just:"'Argued that' (argue + that-clause). In this reported context 'these museums' retains 'these' as a general reference."},
+  {sentence:"Dr Philips _1_ that having cultural artifacts in national museums _2_ an excellent way to promote learning.", blanks:["noted","was"], bank:["noted","was","said","is","told","be","that"], hint:"'Note + that-clause'. 'Is' → 'was' in reported speech.", just:"'Noted that' (note + that-clause); 'is' → 'was' — present simple shifts to past simple in reported speech."},
+  {sentence:"She _1_ us to try the new exhibition, saying it _2_ absolutely breathtaking.", blanks:["encouraged","was"], bank:["encouraged","was","warned","is","told","has been","said"], hint:"A positive urging can use 'encouraged'. 'Is' → 'was' (tense shift).", just:"'Encouraged + object + to-infinitive' ('encouraged us to try'). 'Is' → 'was' (present → past in reported speech)."},
+  {sentence:"He _1_ that if the cinema did not receive funding, it _2_ have to close down.", blanks:["warned","would"], bank:["warned","would","said","will","told to","shall"], hint:"A warning about a condition uses 'warn'. 'Will' → 'would'.", just:"'Warned that' + conditional: 'if…did not receive…it would have to'. 'Will' → 'would' (tense shift)."},
+  {sentence:"She asked _1_ I _2_ ever been to a live poetry reading.", blanks:["if","had"], bank:["if","had","that","was","whether I","have","did"], hint:"Yes/no reported question: 'if'/'whether'. Present perfect → past perfect.", just:"'Asked if I had ever been' — 'if' introduces yes/no question; 'have been' → 'had been' (present perfect → past perfect)."},
+  {sentence:"The politician _1_ that there _2_ been a rapid rise in cultural participation over the _3_ decade.", blanks:["stated","had","previous"], bank:["stated","had","previous","claimed","has","last","next","would"], hint:"'State + that'; present perfect → past perfect; 'last' → 'previous'.", just:"'Stated that' + 'had been' (has been → had been) + 'the previous decade' ('last' → 'previous' in reported speech)."},
+];
+
+const dndData = [
+  {prompt:`Reported speech: "I love poetry," she said.`, pieces:["she","said","that","she","loved","poetry"], answer:["she","said","that","she","loved","poetry"], just:"'I love' → 'she loved' (tense + pronoun shift). 'Said that' introduces the reported clause."},
+  {prompt:`Reported speech: "We will attend the festival tomorrow," they said.`, pieces:["They","said","that","they","would","attend","the","festival","the","following","day"], answer:["They","said","that","they","would","attend","the","festival","the","following","day"], just:"'Will' → 'would'; 'tomorrow' → 'the following day'; 'we' → 'they'."},
+  {prompt:`Reported speech: "Don't touch the exhibits!" the guard told us.`, pieces:["The","guard","told","us","not","to","touch","the","exhibits"], answer:["The","guard","told","us","not","to","touch","the","exhibits"], just:"Reported command: 'tell + object + not + to + infinitive'. 'Don't touch' → 'not to touch'."},
+  {prompt:`Reported question: "Where are you going?" she asked me.`, pieces:["She","asked","me","where","I","was","going"], answer:["She","asked","me","where","I","was","going"], just:"Reported wh-question: statement word order. 'Are you going' → 'I was going' (tense + pronoun shift)."},
+  {prompt:`Reported speech: "I have never visited the Louvre," he admitted.`, pieces:["He","admitted","that","he","had","never","visited","the","Louvre"], answer:["He","admitted","that","he","had","never","visited","the","Louvre"], just:"'Have visited' (present perfect) → 'had visited' (past perfect). 'Admitted that' uses a that-clause."},
+  {prompt:`Reported question: "Did you enjoy the performance?" he asked.`, pieces:["He","asked","whether","I","had","enjoyed","the","performance"], answer:["He","asked","whether","I","had","enjoyed","the","performance"], just:"Yes/no reported question: 'whether'. 'Did you enjoy' → 'whether I had enjoyed' (tense + pronoun shift)."},
+  {prompt:`Reported speech: "Schools should teach more art history," the professor argued.`, pieces:["The","professor","argued","that","schools","should","teach","more","art","history"], answer:["The","professor","argued","that","schools","should","teach","more","art","history"], just:"'Argued that' + clause. 'Should' does not change in reported speech."},
+  {prompt:`Reported speech: "I will give you my painting tomorrow," she said.`, pieces:["She","said","that","she","would","give","me","her","painting","the","following","day"], answer:["She","said","that","she","would","give","me","her","painting","the","following","day"], just:"'Will' → 'would'; 'you' → 'me'; 'my' → 'her'; 'tomorrow' → 'the following day'."},
+  {prompt:`Reported speech: "I didn't steal the sculpture," the artist denied.`, pieces:["The","artist","denied","stealing","the","sculpture"], answer:["The","artist","denied","stealing","the","sculpture"], just:"'Deny + gerund' ('denied stealing'). Negative reported with 'deny' doesn't need 'not'."},
+  {prompt:`Reported speech: "The speed of the decline is surprising," Professor Jackson said.`, pieces:["Professor","Jackson","said","that","the","speed","of","the","decline","was","surprising"], answer:["Professor","Jackson","said","that","the","speed","of","the","decline","was","surprising"], just:"'Said that' + 'is' → 'was' (present simple → past simple tense shift)."},
+];
+
+// ══════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════
+let scores = {mcq:0, dtw:0, dnd:0};
+let answered = {mcq:0, dtw:0, dnd:0};
+let totalAnswered = 0;
+let totalCorrect = 0;
+
+// ══════════════════════════════════════════════════════════════
+// BUILD MCQ
+// ══════════════════════════════════════════════════════════════
+function buildMCQ(){
+  const c = document.getElementById('mcq-container');
+  mcqData.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `mcq-card-${i}`;
+    const letters = ['A','B','C','D'];
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${i+1}</div>
+        <div class="q-text">${q.q}</div>
+      </div>
+      <button class="hint-btn" onclick="toggleHint('mcq-hint-${i}')">💡 Hint</button>
+      <div class="hint-box" id="mcq-hint-${i}">${q.hint}</div>
+      <div class="options" id="mcq-opts-${i}">
+        ${q.opts.map((o,j)=>`
+          <button class="opt" id="mcq-opt-${i}-${j}" onclick="selectMCQ(${i},${j})">
+            <span class="opt-letter">${letters[j]}</span> ${o}
+          </button>`).join('')}
+      </div>
+      <div class="feedback" id="mcq-fb-${i}"></div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+function selectMCQ(qi,oi){
+  const q = mcqData[qi];
+  const card = document.getElementById(`mcq-card-${qi}`);
+  if(card.dataset.answered) return;
+  card.dataset.answered = '1';
+  answered.mcq++;
+
+  const correct = oi === q.ans;
+  const opts = document.querySelectorAll(`#mcq-opts-${qi} .opt`);
+  opts.forEach((btn,j)=>{
+    btn.disabled = true;
+    if(j === q.ans) btn.classList.add('correct');
+    else if(j === oi && !correct) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`mcq-fb-${qi}`);
+  fb.style.display = 'block';
+  if(correct){
+    scores.mcq++; totalCorrect++;
+    card.classList.add('correct-card');
+    fb.className = 'feedback correct-fb';
+    fb.innerHTML = `✅ <strong>Correct!</strong> ${q.just}`;
+  } else {
+    card.classList.add('wrong-card');
+    fb.className = 'feedback wrong-fb';
+    fb.innerHTML = `❌ <strong>Incorrect.</strong> The correct answer is <strong>${q.opts[q.ans]}</strong>. ${q.just}`;
+  }
+  totalAnswered++;
+  updateScore();
+}
+
+// ══════════════════════════════════════════════════════════════
+// BUILD DRAG THE WORD
+// ══════════════════════════════════════════════════════════════
+function buildDTW(){
+  const c = document.getElementById('dtw-container');
+  dtwData.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `dtw-card-${i}`;
+
+    // Build sentence HTML with blanks
+    let sentHTML = q.sentence;
+    q.blanks.forEach((b,bi)=>{
+      sentHTML = sentHTML.replace(`_${bi+1}_`,
+        `<span class="blank" id="dtw-blank-${i}-${bi}"
+          ondragover="dtwDragOver(event,${i},${bi})"
+          ondragleave="dtwDragLeave(event,${i},${bi})"
+          ondrop="dtwDrop(event,${i},${bi})"
+          onclick="dtwClickBlank(${i},${bi})">___</span>`);
+    });
+
+    const shuffled = [...q.bank].sort(()=>Math.random()-.5);
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${i+1}</div>
+        <div class="q-text">Complete the sentence:</div>
+      </div>
+      <div class="dtw-sentence">${sentHTML}</div>
+      <button class="hint-btn" onclick="toggleHint('dtw-hint-${i}')">💡 Hint</button>
+      <div class="hint-box" id="dtw-hint-${i}">${q.hint}</div>
+      <div class="word-bank" id="dtw-bank-${i}">
+        ${shuffled.map((w,wi)=>`
+          <div class="word-chip" id="dtw-chip-${i}-${wi}" draggable="true"
+            ondragstart="dtwDragStart(event,'${w}',${i},${wi})"
+            ondragend="dtwDragEnd(event,${i},${wi})"
+            onclick="dtwClickChip(${i},${wi},'${w}')"
+            data-word="${w}">${w}</div>`).join('')}
+      </div>
+      <div class="feedback" id="dtw-fb-${i}"></div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+let dtwSelected = {}; // {qi: {chipId, word}}
+let dtwState = {}; // {qi: {bi: word}}
+
+function dtwDragStart(e,word,qi,wi){
+  e.dataTransfer.setData('text/plain', JSON.stringify({word,qi,wi}));
+  document.getElementById(`dtw-chip-${qi}-${wi}`).classList.add('dragging');
+}
+function dtwDragEnd(e,qi,wi){
+  document.getElementById(`dtw-chip-${qi}-${wi}`)?.classList.remove('dragging');
+}
+function dtwDragOver(e,qi,bi){
+  e.preventDefault();
+  document.getElementById(`dtw-blank-${qi}-${bi}`)?.classList.add('drag-over');
+}
+function dtwDragLeave(e,qi,bi){
+  document.getElementById(`dtw-blank-${qi}-${bi}`)?.classList.remove('drag-over');
+}
+function dtwDrop(e,qi,bi){
+  e.preventDefault();
+  const blank = document.getElementById(`dtw-blank-${qi}-${bi}`);
+  blank?.classList.remove('drag-over');
+  try{
+    const {word,wi} = JSON.parse(e.dataTransfer.getData('text/plain'));
+    placeDTW(qi,bi,word,wi);
+  }catch(err){}
+}
+function dtwClickChip(qi,wi,word){
+  // select chip then click blank
+  const chipEl = document.getElementById(`dtw-chip-${qi}-${wi}`);
+  if(!chipEl || chipEl.classList.contains('used')) return;
+  dtwSelected[qi] = {wi, word};
+  document.querySelectorAll(`#dtw-bank-${qi} .word-chip`).forEach(c=>c.style.outline='');
+  chipEl.style.outline = '2px solid var(--gold)';
+}
+function dtwClickBlank(qi,bi){
+  if(dtwSelected[qi]){
+    const {wi,word} = dtwSelected[qi];
+    placeDTW(qi,bi,word,wi);
+    dtwSelected[qi] = null;
+    document.querySelectorAll(`#dtw-bank-${qi} .word-chip`).forEach(c=>c.style.outline='');
+  }
+}
+function placeDTW(qi,bi,word,wi){
+  if(!dtwState[qi]) dtwState[qi] = {};
+  // Return old word if blank was filled
+  const old = dtwState[qi][bi];
+  if(old){
+    // find and re-enable old chip
+    document.querySelectorAll(`#dtw-bank-${qi} .word-chip`).forEach(c=>{
+      if(c.dataset.word === old && c.classList.contains('used')) c.classList.remove('used');
+    });
+  }
+  dtwState[qi][bi] = word;
+  const blank = document.getElementById(`dtw-blank-${qi}-${bi}`);
+  blank.textContent = word;
+  blank.classList.add('filled');
+  const chip = document.getElementById(`dtw-chip-${qi}-${wi}`);
+  chip?.classList.add('used');
+}
+
+// ══════════════════════════════════════════════════════════════
+// BUILD DRAG & DROP REORDER
+// ══════════════════════════════════════════════════════════════
+function buildDND(){
+  const c = document.getElementById('dnd-container');
+  dndData.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `dnd-card-${i}`;
+
+    const shuffled = shuffleArr([...q.pieces]);
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${i+1}</div>
+        <div class="q-text">${q.prompt}</div>
+      </div>
+      <div class="reorder-prompt">Drag the chunks below into the correct order:</div>
+      <div class="reorder-zone" id="dnd-zone-${i}"
+        ondragover="dndZoneOver(event,${i})"
+        ondragleave="dndZoneLeave(${i})"
+        ondrop="dndZoneDrop(event,${i})"></div>
+      <div class="sentence-parts" id="dnd-parts-${i}">
+        ${shuffled.map((p,pi)=>`
+          <div class="piece" id="dnd-piece-${i}-${pi}" draggable="true"
+            ondragstart="dndPieceStart(event,${i},${pi},'${p}')"
+            ondragend="dndPieceEnd(event,${i},${pi})">${p}</div>`).join('')}
+      </div>
+      <button class="hint-btn" onclick="toggleHint('dnd-hint-${i}')">💡 Hint</button>
+      <div class="hint-box" id="dnd-hint-${i}">${q.just}</div>
+      <div class="feedback" id="dnd-fb-${i}"></div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+let dndZoneItems = {}; // {qi: [{word,pieceId}]}
+let draggingPiece = null;
+
+function shuffleArr(arr){return arr.sort(()=>Math.random()-.5);}
+
+function dndPieceStart(e,qi,pi,word){
+  draggingPiece = {qi,pi,word,from:'parts'};
+  e.dataTransfer.setData('text/plain', JSON.stringify({qi,pi,word,from:'parts'}));
+  document.getElementById(`dnd-piece-${qi}-${pi}`)?.classList.add('dragging');
+}
+function dndPieceEnd(e,qi,pi){
+  document.getElementById(`dnd-piece-${qi}-${pi}`)?.classList.remove('dragging');
+}
+function dndZoneOver(e,qi){
+  e.preventDefault();
+  document.getElementById(`dnd-zone-${qi}`)?.classList.add('drag-over-zone');
+}
+function dndZoneLeave(qi){
+  document.getElementById(`dnd-zone-${qi}`)?.classList.remove('drag-over-zone');
+}
+function dndZoneDrop(e,qi){
+  e.preventDefault();
+  document.getElementById(`dnd-zone-${qi}`)?.classList.remove('drag-over-zone');
+  try{
+    const {pi,word} = JSON.parse(e.dataTransfer.getData('text/plain'));
+    if(!dndZoneItems[qi]) dndZoneItems[qi]=[];
+    dndZoneItems[qi].push({word,pi});
+    renderZone(qi);
+    // hide from parts
+    const pEl = document.getElementById(`dnd-piece-${qi}-${pi}`);
+    if(pEl) pEl.style.display='none';
+  }catch(err){}
+}
+function renderZone(qi){
+  const zone = document.getElementById(`dnd-zone-${qi}`);
+  zone.innerHTML = '';
+  (dndZoneItems[qi]||[]).forEach((item,idx)=>{
+    const el = document.createElement('div');
+    el.className='placed-piece';
+    el.textContent = item.word;
+    el.draggable = true;
+    el.ondragstart = e=>{
+      e.dataTransfer.setData('text/plain', JSON.stringify({qi,word:item.word,pi:item.pi,from:'zone',zoneIdx:idx}));
+    };
+    el.ondblclick = ()=>{
+      // return to bank
+      dndZoneItems[qi].splice(idx,1);
+      renderZone(qi);
+      const pEl = document.getElementById(`dnd-piece-${qi}-${item.pi}`);
+      if(pEl) pEl.style.display='';
+    };
+    zone.appendChild(el);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// SUBMIT ALL
+// ══════════════════════════════════════════════════════════════
+function submitAll(type){
+  if(type==='mcq'){
+    mcqData.forEach((_,i)=>{
+      const card = document.getElementById(`mcq-card-${i}`);
+      if(!card.dataset.answered){
+        // mark unanswered
+        answered.mcq++;
+        totalAnswered++;
+        const fb = document.getElementById(`mcq-fb-${i}`);
+        fb.style.display='block';
+        fb.className='feedback wrong-fb';
+        fb.innerHTML=`⚠️ <strong>Not answered.</strong> The correct answer is <strong>${mcqData[i].opts[mcqData[i].ans]}</strong>. ${mcqData[i].just}`;
+        card.dataset.answered='1';
+        card.classList.add('wrong-card');
+        const opts=document.querySelectorAll(`#mcq-opts-${i} .opt`);
+        opts.forEach((b,j)=>{b.disabled=true;if(j===mcqData[i].ans)b.classList.add('correct');});
+      }
+    });
+    document.getElementById('mcq-score-tab').textContent = ` (${scores.mcq}/${mcqData.length})`;
+  }
+
+  if(type==='dtw'){
+    dtwData.forEach((q,i)=>{
+      const card = document.getElementById(`dtw-card-${i}`);
+      if(card.dataset.answered) return;
+      card.dataset.answered='1';
+      answered.dtw++;
+      totalAnswered++;
+      let allCorrect = true;
+      const state = dtwState[i]||{};
+      q.blanks.forEach((b,bi)=>{
+        const blank = document.getElementById(`dtw-blank-${i}-${bi}`);
+        const given = (state[bi]||'').trim().toLowerCase();
+        const expected = b.trim().toLowerCase();
+        if(given===expected){
+          blank.classList.add('correct-blank');
+          blank.classList.remove('wrong-blank');
+        } else {
+          blank.classList.add('wrong-blank');
+          blank.classList.remove('correct-blank');
+          blank.textContent = `${state[bi]||'?'} → ${b}`;
+          allCorrect=false;
+        }
+      });
+      const fb=document.getElementById(`dtw-fb-${i}`);
+      fb.style.display='block';
+      if(allCorrect){
+        scores.dtw++; totalCorrect++;
+        card.classList.add('correct-card');
+        fb.className='feedback correct-fb';
+        fb.innerHTML=`✅ <strong>Correct!</strong> ${q.just}`;
+      } else {
+        card.classList.add('wrong-card');
+        fb.className='feedback wrong-fb';
+        fb.innerHTML=`❌ <strong>Check the highlighted blanks.</strong> ${q.just}`;
+      }
+    });
+    document.getElementById('dtw-score-tab').textContent = ` (${scores.dtw}/${dtwData.length})`;
+  }
+
+  if(type==='dnd'){
+    dndData.forEach((q,i)=>{
+      const card = document.getElementById(`dnd-card-${i}`);
+      if(card.dataset.answered) return;
+      card.dataset.answered='1';
+      answered.dnd++;
+      totalAnswered++;
+      const placed = (dndZoneItems[i]||[]).map(x=>x.word);
+      const correct = q.answer;
+      const isCorrect = placed.length===correct.length && placed.every((w,idx)=>w===correct[idx]);
+      const fb=document.getElementById(`dnd-fb-${i}`);
+      fb.style.display='block';
+      if(isCorrect){
+        scores.dnd++; totalCorrect++;
+        card.classList.add('correct-card');
+        fb.className='feedback correct-fb';
+        fb.innerHTML=`✅ <strong>Correct!</strong> ${q.just}`;
+      } else {
+        card.classList.add('wrong-card');
+        fb.className='feedback wrong-fb';
+        fb.innerHTML=`❌ <strong>Incorrect.</strong> Correct order: <em>${correct.join(' ')}</em>. ${q.just}`;
+      }
+    });
+    document.getElementById('dnd-score-tab').textContent = ` (${scores.dnd}/${dndData.length})`;
+  }
+  updateScore();
+  // Show results if all sections answered
+  const allDone = answered.mcq===mcqData.length && answered.dtw===dtwData.length && answered.dnd===dndData.length;
+  if(allDone) showResults();
+}
+
+// ══════════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════════
+function toggleHint(id){
+  const el=document.getElementById(id);
+  el.style.display = el.style.display==='block'?'none':'block';
+}
+
+function switchTab(type,tabEl){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tabEl.classList.add('active');
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`section-${type}`).classList.add('active');
+}
+
+function updateScore(){
+  const total = mcqData.length+dtwData.length+dndData.length;
+  const done = answered.mcq+answered.dtw+answered.dnd;
+  const correct = scores.mcq+scores.dtw+scores.dnd;
+  document.getElementById('live-score').textContent = correct;
+  document.getElementById('live-total').textContent = done;
+  document.getElementById('live-pct').textContent = done>0?`${Math.round(correct/done*100)}% correct`:'0% correct';
+  document.getElementById('progress-bar').style.width = `${Math.round(done/total*100)}%`;
+}
+
+function showResults(){
+  document.getElementById('results-panel').style.display='block';
+  document.getElementById('results-panel').scrollIntoView({behavior:'smooth'});
+  const tot = mcqData.length+dtwData.length+dndData.length;
+  const cor = scores.mcq+scores.dtw+scores.dnd;
+  document.getElementById('res-score').textContent=cor;
+  document.getElementById('res-total').textContent=tot;
+  document.getElementById('res-mcq').textContent=`${scores.mcq}/${mcqData.length}`;
+  document.getElementById('res-dtw').textContent=`${scores.dtw}/${dtwData.length}`;
+  document.getElementById('res-dnd').textContent=`${scores.dnd}/${dndData.length}`;
+  const pct=Math.round(cor/tot*100);
+  let msg='';
+  if(pct>=90) msg='🏆 Outstanding! Band 8–9 level mastery of reported speech!';
+  else if(pct>=75) msg='🎯 Great work! Band 7 — a few structures to review.';
+  else if(pct>=60) msg='📚 Band 6 — solid base, but review tense shifts and reporting verbs.';
+  else msg='💪 Keep practising! Focus on tense backshift and reporting verb structures.';
+  document.getElementById('res-message').textContent=msg;
+}
+
+function restart(){
+  location.reload();
+}
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+buildMCQ();
+buildDTW();
+buildDND();
+updateScore();
+</script>
+</body>
+</html>
